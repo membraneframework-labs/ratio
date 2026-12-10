@@ -12,6 +12,7 @@ defmodule RatioFork.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       dialyzer: dialyzer(),
+      aliases: [docs: [&use_docs_build_path/1, "compile --no-optional-deps", "docs"]],
 
       # hex
       description: "Fork of the ratio package that works with Decimal 3",
@@ -34,6 +35,7 @@ defmodule RatioFork.MixProject do
     [
       {:numbers, "~> 5.2"},
       {:decimal, "~> 1.6 or ~> 2.0 or ~> 3.0", optional: true},
+      {:ratio, "~> 3.0 or ~> 4.0", optional: true},
       {:ex_doc, ">= 0.40.0", only: :dev, runtime: false},
       {:dialyxir, ">= 0.0.0", only: :dev, runtime: false},
       {:credo, ">= 0.0.0", only: :dev, runtime: false},
@@ -53,6 +55,10 @@ defmodule RatioFork.MixProject do
     else
       opts
     end
+  end
+
+  defp use_docs_build_path(_args) do
+    System.put_env("MIX_BUILD_PATH", "_build/docs")
   end
 
   defp package do

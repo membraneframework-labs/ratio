@@ -1,21 +1,23 @@
-require Coerce
+if RatioFork.CompileGuard.defines_ratio?() do
+  require Coerce
 
-Coerce.defcoercion Ratio, Integer do
-  def coerce(ratio, integer) do
-    {ratio, Ratio.new(integer)}
+  Coerce.defcoercion Ratio, Integer do
+    def coerce(ratio, integer) do
+      {ratio, Ratio.new(integer)}
+    end
   end
-end
 
-Coerce.defcoercion Ratio, Float do
-  def coerce(ratio, float) do
-    {ratio, Ratio.new(float)}
+  Coerce.defcoercion Ratio, Float do
+    def coerce(ratio, float) do
+      {ratio, Ratio.new(float)}
+    end
   end
-end
 
-if Code.ensure_loaded?(Decimal) do
-  Coerce.defcoercion Ratio, Decimal do
-    def coerce(ratio, decimal) do
-      {ratio, Ratio.DecimalConversion.decimal_to_rational(decimal)}
+  if Code.ensure_loaded?(Decimal) do
+    Coerce.defcoercion Ratio, Decimal do
+      def coerce(ratio, decimal) do
+        {ratio, Ratio.DecimalConversion.decimal_to_rational(decimal)}
+      end
     end
   end
 end

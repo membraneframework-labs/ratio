@@ -9,6 +9,9 @@
 See [membrane_core#1198](https://github.com/membraneframework/membrane_core/issues/1198) for details.
 
 `ratio_fork` defines the same `Ratio` modules as `ratio` with the same API.
+It defines them only if `ratio` is absent from the dependency tree.
+If another dependency still brings `ratio`, `ratio_fork` defines nothing and `Ratio` comes from `ratio`.
+This way both packages can be in one project without module conflicts.
 
 ## Installation
 
@@ -25,6 +28,8 @@ end
 ## Usage
 
 Use the `Ratio` module as described in the [`ratio` docs](https://hexdocs.pm/ratio).
+
+If you add or remove `ratio` in a project that already compiled `ratio_fork`, recompile it with `mix deps.compile ratio_fork --force`.
 
 ## Copyright and License
 
