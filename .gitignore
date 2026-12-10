@@ -68,6 +68,9 @@ dkms.conf
 /cover
 /deps
 /doc
+/test_projects/*/_build
+/test_projects/*/deps
+/test_projects/without_ratio/mix.lock
 /.fetch
 erl_crash.dump
 *.ez

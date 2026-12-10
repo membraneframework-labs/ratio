@@ -31,6 +31,13 @@ Use the `Ratio` module as described in the [`ratio` docs](https://hexdocs.pm/rat
 
 If you add or remove `ratio` in a project that already compiled `ratio_fork`, recompile it with `mix deps.compile ratio_fork --force`.
 
+## Testing
+
+`mix test` runs the tests in two projects from `test_projects`.
+`without_ratio` depends only on `ratio_fork` and the newest Decimal 3.x.
+`with_ratio` depends on both `ratio_fork` and `ratio`.
+Both run the tests copied from `ratio`, which live in `test_projects/shared_tests`.
+
 ## Copyright and License
 
 Copyright 2026, [Software Mansion](https://swmansion.com/?utm_source=git&utm_medium=readme&utm_campaign=ratio_fork)
