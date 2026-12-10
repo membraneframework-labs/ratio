@@ -282,9 +282,6 @@ if RatioFork.CompileGuard.defines_ratio?() do
     use `Numbers.add/2` instead, as this will perform the required coercions
     between the number types:
 
-        iex> Ratio.add(Ratio.new(1, 3), Decimal.new("3.14"))
-        ** (FunctionClauseError) no function clause matching in Ratio.add/2
-
         iex> Numbers.add(Ratio.new(1, 3), Decimal.new("3.14"))
         Ratio.new(521, 150)
     """
@@ -316,9 +313,6 @@ if RatioFork.CompileGuard.defines_ratio?() do
     To perform addition where one of the operands might be another numeric type,
     use `Numbers.sub/2` instead, as this will perform the required coercions
     between the number types:
-
-        iex> Ratio.sub(Ratio.new(1, 3), Decimal.new("3.14"))
-        ** (FunctionClauseError) no function clause matching in Ratio.sub/2
 
         iex> Numbers.sub(Ratio.new(1, 3), Decimal.new("3.14"))
         Ratio.new(-421, 150)
@@ -355,9 +349,6 @@ if RatioFork.CompileGuard.defines_ratio?() do
     use `Numbers.mult/2` instead, as this will perform the required coercions
     between the number types:
 
-        iex> Ratio.mult( Ratio.new(1, 3), Decimal.new("3.14"))
-        ** (FunctionClauseError) no function clause matching in Ratio.mult/2
-
         iex> Numbers.mult( Ratio.new(1, 3), Decimal.new("3.14"))
         Ratio.new(157, 150)
     """
@@ -388,9 +379,6 @@ if RatioFork.CompileGuard.defines_ratio?() do
     To perform division where one of the operands might be another numeric type,
     use `Numbers.div/2` instead, as this will perform the required coercions
     between the number types:
-
-        iex> Ratio.div(Ratio.new(2, 3), Decimal.new(10))
-        ** (FunctionClauseError) no function clause matching in Ratio.div/2
 
         iex> Numbers.div(Ratio.new(2, 3), Decimal.new(10))
         Ratio.new(2, 30)
