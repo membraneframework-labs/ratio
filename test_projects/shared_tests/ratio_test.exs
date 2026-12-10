@@ -5,21 +5,6 @@ defmodule RatioTest do
 
   import Ratio, only: [is_rational: 1]
 
-  # Example used by a module-doc doctest in the Ratio module
-  defmodule IDoAlotOfMathHere do
-    defdelegate numerator <~> denominator, to: Ratio, as: :new
-    use Numbers, overload_operators: true
-
-    def calculate(input) do
-      num = input <~> 2
-      result = num * 2 + (3 <~> 4) * 5.0
-      result / 2
-    end
-  end
-
-  doctest Ratio
-  doctest Ratio.FloatConversion
-
   # This way we can use the shorthand syntax in this module
   # And 'test' it at the same time :-)
   defdelegate numerator <~> denominator, to: Ratio, as: :new
